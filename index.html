@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f5eb">
+  <title>LOWKEY V4 • Manga Edition</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="manga.css">
+</head>
+<body>
+  <div class="petals" aria-hidden="true">
+    <span style="left:2%;animation-delay:-0s">❀</span>
+    <span style="left:14%;animation-delay:-3s">✦</span>
+    <span style="left:27%;animation-delay:-6s">❀</span>
+    <span style="left:41%;animation-delay:-2s">✦</span>
+    <span style="left:55%;animation-delay:-8s">❀</span>
+    <span style="left:68%;animation-delay:-4s">✦</span>
+    <span style="left:81%;animation-delay:-10s">❀</span>
+    <span style="left:93%;animation-delay:-7s">✦</span>
+  </div>
+
+  <main>
+    <header class="topbar">
+      <div class="brandbox">
+        <img class="brand" src="assets/logo.webp" alt="Logo Lowkey">
+        <div>
+          <b>lowkey</b>
+          <small>静かに強く • MANGA SYSTEM</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme" type="button" aria-label="Ganti mode terang atau gelap" title="Ganti mode kertas">☀ / ☾</button>
+        <img class="profile" src="assets/profile.webp" alt="Foto profil Murozie">
+      </div>
+    </header>
+
+    <section class="hero manga-panel" aria-label="Profil Utama">
+      <div class="panel-badge">第１章 • PROTAGONIST ARC</div>
+      <div class="hero-copy">
+        <h1>Murozie ✦</h1>
+        <p class="speech-bubble">
+          <span class="jp">今日も一歩ずつ。</span>
+          <span>Hari ini, selangkah demi selangkah. Ilmu, usaha, dan istirahat.</span>
+        </p>
+      </div>
+      <img id="portrait" class="mascot" src="assets/hero.webp" alt="Karakter pilihanmu">
+    </section>
+
+    <section class="manga-strip">
+      <div class="datepanel manga-panel">
+        <span class="strip-label">DATE LOG</span>
+        <strong id="date"></strong>
+        <small id="hijri"></small>
+      </div>
+      <div class="quote manga-panel">
+        <span class="strip-label">DAILY MOTTO</span>
+        <strong id="jpquote">継続は力なり</strong>
+        <small id="translation">Ketekunan adalah kekuatan.</small>
+      </div>
+    </section>
+
+    <section class="panel summary manga-panel">
+      <div class="row">
+        <div>
+          <span class="kicker">CHAPTER SUMMARY</span>
+          <h2>Ringkasan Kegiatan</h2>
+        </div>
+        <small class="jp-tag">今日の記録</small>
+      </div>
+      <div class="summarygrid">
+        <div class="metric-box"><b id="allcount">0</b><small>Total Quest</small></div>
+        <div class="metric-box"><b id="finished">0</b><small>Selesai</small></div>
+        <div class="metric-box"><b id="leftcount">0</b><small>Tersisa</small></div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat manga-panel">
+        <small>冒険者 • LEVEL</small>
+        <div class="big" id="level">1</div>
+        <div class="bar"><div id="levelbar"></div></div>
+        <small id="totalxp"></small>
+      </div>
+      <div class="stat manga-panel">
+        <small>今日の進捗 • PROGRES</small>
+        <div class="big" id="percent">0%</div>
+        <div class="bar"><div id="progress"></div></div>
+        <small id="count"></small>
+      </div>
+    </div>
+
+    <div class="week-nav row">
+      <button id="prevweek" type="button">‹ Minggu Lalu</button>
+      <button id="today" type="button" class="primary">Hari Ini</button>
+      <button id="nextweek" type="button">Minggu Depan ›</button>
+    </div>
+
+    <nav class="days" id="days" aria-label="Pilih hari"></nav>
+
+    <section class="panel manga-panel" aria-labelledby="daytitle">
+      <div class="row">
+        <div>
+          <span class="kicker">DAILY QUESTS</span>
+          <h2 id="daytitle"></h2>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter quest">
+          <button type="button" class="pill active" data-qfilter="all">Semua</button>
+          <button type="button" class="pill" data-qfilter="todo">Belum</button>
+          <button type="button" class="pill" data-qfilter="done">Selesai</button>
+        </div>
+      </div>
+      <p class="muted" id="daydate"></p>
+      <p class="notice">Toko siaga 07.00–20.00. Saat Zoom dan muthola'ah, perlu bantuan pelayanan agar fokus tidak terputus.</p>
+      <div id="quests"></div>
+      <button id="add" type="button" class="primary full-btn">+ Tambah Quest Baru</button>
+    </section>
+
+    <section id="learning" class="panel learn manga-panel">
+      <div class="row">
+        <div>
+          <span class="kicker">CHAPTER 02 • 学習</span>
+          <h2>Learning Arc — Pusat Belajar</h2>
+        </div>
+        <small class="jp-tag">ACTIVE RECALL</small>
+      </div>
+      <p class="muted">Pahami → ingat → praktik → evaluasi. Satu langkah setiap hari.</p>
+
+      <div class="metrics">
+        <div><b id="lkDue">0</b><small>Review jatuh tempo</small></div>
+        <div><b id="lkMinutes">0</b><small>Menit hari ini</small></div>
+        <div><b id="lkXP">0</b><small>Learning XP</small></div>
+      </div>
+      <p id="lkNext" class="next-banner"></p>
+
+      <details open>
+        <summary>01 / Focus Arc — Timer Belajar</summary>
+        <div class="details-body">
+          <div class="grid-2">
+            <label>Materi<select id="lkFocusTopic"></select></label>
+            <label>Durasi
+              <select id="lkDuration">
+                <option value="25">25 menit (Pomodoro)</option>
+                <option value="50">50 menit (Deep Work)</option>
+                <option value="90">90 menit (Full Cycle)</option>
+                <option value="15">15 menit (Quick Review)</option>
+              </select>
+            </label>
+          </div>
+          <p class="muted">90 menit: 5 preview, 25 memahami, 20 recall, 5 jeda, 25 praktik, 10 evaluasi.</p>
+          <div class="timer-box">
+            <div class="timer" id="lkClock">25:00</div>
+            <div class="row">
+              <button id="lkStart" type="button" class="primary">Mulai Fokus</button>
+              <button id="lkReset" type="button">Reset</button>
+            </div>
+          </div>
+          <p id="lkFocusStatus" role="status" class="status-note"></p>
+        </div>
+      </details>
+
+      <details open>
+        <summary>02 / Memory Training — Active Recall</summary>
+        <div class="details-body">
+          <div class="flash" id="lkQuestion">Belum ada kartu jatuh tempo.</div>
+          <div class="row">
+            <button id="lkReveal" type="button" class="primary">Tampilkan Jawaban</button>
+          </div>
+          <div id="lkAnswer" class="flash answer-box" hidden></div>
+          <div id="lkRatings" class="rating-grid" hidden>
+            <button type="button" data-grade="0">Lupa</button>
+            <button type="button" data-grade="1">Sulit</button>
+            <button type="button" data-grade="2">Baik</button>
+            <button type="button" data-grade="3">Mudah</button>
+          </div>
+          <form id="lkCardForm" class="sub-form">
+            <label>Materi<select name="topic" class="lkTopicSelect" required></select></label>
+            <label>Pertanyaan<textarea name="question" rows="2" required placeholder="Tulis pertanyaan singkat..."></textarea></label>
+            <label>Jawaban<textarea name="answer" rows="2" required placeholder="Tulis jawaban inti..."></textarea></label>
+            <button type="submit">+ Tambah Flashcard</button>
+          </form>
+          <div id="lkCards"></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>03 / Study Planner &amp; Skill Tree</summary>
+        <div class="details-body">
+          <form id="lkTopic" class="sub-form">
+            <label>Materi / keterampilan<input name="title" required maxlength="120" placeholder="Contoh: Nahwu — Mubtada'"></label>
+            <label>Target belajar<input name="goal" required maxlength="200" placeholder="Mampu menganalisis 5 kalimat"></label>
+            <div class="grid-2">
+              <label>Prioritas
+                <select name="priority">
+                  <option value="3">Tinggi</option>
+                  <option value="2">Sedang</option>
+                  <option value="1">Rendah</option>
+                </select>
+              </label>
+              <label>Deadline<input name="deadline" type="date"></label>
+            </div>
+            <button type="submit" class="primary">Tambah Materi</button>
+          </form>
+          <div id="lkTopics"></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>04 / Boss Battle — Ujian Mandiri</summary>
+        <div class="details-body">
+          <p>Jawab seluruh flashcard tanpa catatan, lalu nilai sendiri dengan jujur.</p>
+          <button id="lkExamStart" type="button" class="primary">Mulai Boss Battle</button>
+          <div id="lkExam"></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>05 / Knowledge Vault &amp; Feynman</summary>
+        <div class="details-body">
+          <form id="lkNoteForm" class="sub-form">
+            <div class="grid-2">
+              <label>Materi<select name="topic" class="lkTopicSelect" required></select></label>
+              <label>Jenis
+                <select name="kind">
+                  <option>Feynman</option>
+                  <option>Catatan</option>
+                  <option>Error Notebook</option>
+                  <option>Jurnal belajar</option>
+                </select>
+              </label>
+            </div>
+            <label>Isi / penjelasan / koreksi<textarea name="body" rows="3" required placeholder="Jelaskan dengan bahasa sendiri. Apa yang belum dipahami?"></textarea></label>
+            <button type="submit">Simpan Catatan</button>
+          </form>
+          <div id="lkNotes"></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>06 / Chapter Recap — Evaluasi</summary>
+        <div class="details-body">
+          <div id="lkStats" class="notice"></div>
+          <form id="lkWeekly" class="sub-form">
+            <label>Refleksi mingguan<textarea name="body" rows="3" required placeholder="Apa yang berhasil? Apa yang perlu diperbaiki?"></textarea></label>
+            <button type="submit">Simpan Refleksi</button>
+          </form>
+          <div id="lkReflections"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="rewardpanel" class="panel reward manga-panel">
+      <div class="row">
+        <div>
+          <span class="kicker">REST ARC • 休憩タイム</span>
+          <h2>🎮 ご褒美 — Self Reward</h2>
+        </div>
+      </div>
+      <p>Istirahat tidak perlu menunggu semua quest selesai. Nikmati 60 menit untuk dirimu.</p>
+      <div class="choices">
+        <button id="focusmode" type="button">Fokus 25 menit</button>
+        <button id="restmode" type="button" class="active">Reward 60 menit</button>
+      </div>
+      <div class="choices reward-cards">
+        <button type="button" data-reward="Anime">🍿 アニメ • Nonton Anime</button>
+        <button type="button" data-reward="Mobile Legends">⚔️ ML • Rank Time</button>
+      </div>
+      <div class="timer-box">
+        <div class="timer" id="timer">60:00</div>
+        <div class="row">
+          <button id="start" type="button" class="primary">Mulai</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+      </div>
+      <small id="rewardtext">好きなことを楽しもう！ Nikmati hal yang kamu sukai.</small>
+    </section>
+
+    <section id="recovery" class="panel manga-panel">
+      <span class="kicker">RECOVERY MISSION</span>
+      <h2>🌙 回復 — Pemulihan Energi</h2>
+      <p>Target tidur 7–9 jam untuk dewasa. Jangan menukar tidur dengan XP. Bila tidur setelah Subuh tidak memungkinkan, kurangi beban atau majukan waktu tidur.</p>
+      <p class="muted">Selasa dan Rabu: cukup jalankan kewajiban inti. Jadwal Sabtu sore masih asumsi. Jadwal Zoom bisa berubah.</p>
+    </section>
+
+    <section class="panel manga-panel" id="moodpanel">
+      <span class="kicker">HEART LOG</span>
+      <h2>心 • Mood &amp; Jurnal</h2>
+      <p>Bagaimana perasaanmu hari ini?</p>
+      <div class="choices" id="moods">
+        <button type="button" data-mood="😄">😄</button>
+        <button type="button" data-mood="🙂">🙂</button>
+        <button type="button" data-mood="😐">😐</button>
+        <button type="button" data-mood="😔">😔</button>
+        <button type="button" data-mood="😫">😫</button>
+      </div>
+      <textarea id="journal" rows="3" placeholder="Catatan pribadi hari ini..."></textarea>
+      <div class="row">
+        <button id="savemood" type="button" class="primary">Simpan Jurnal</button>
+        <small id="moodstatus"></small>
+      </div>
+    </section>
+
+    <section class="panel manga-panel" id="statpanel">
+      <span class="kicker">WEEKLY RECORD</span>
+      <h2>📊 記録 • Statistik Mingguan</h2>
+      <div id="history"></div>
+    </section>
+
+    <section class="panel manga-panel" id="settings">
+      <span class="kicker">SYSTEM CONFIG</span>
+      <h2>⚙ 設定 • Pengaturan</h2>
+      <label>Karakter custom <input type="file" id="avatar" accept="image/*"></label>
+      <button id="clearavatar" type="button">Kembalikan Karakter</button>
+      <p><label class="check-row"><input type="checkbox" id="sound"> Efek suara RPG</label></p>
+      <p><label class="check-row"><input type="checkbox" id="sakura" checked> Animasi kelopak manga</label></p>
+      <div class="choices">
+        <button id="export" type="button" class="primary">Backup JSON</button>
+        <button id="import" type="button">Restore JSON</button>
+      </div>
+      <input type="file" id="restore" accept=".json,application/json" hidden>
+      <button id="install" type="button" class="full-btn">Pasang Aplikasi (PWA)</button>
+      <p id="settingsmsg" class="muted"></p>
+    </section>
+
+    <footer>お疲れ様！ • Kerja bagus hari ini.<br>Data tersimpan lokal pada browser ini.</footer>
+  </main>
+
+  <nav class="bottomnav" aria-label="Navigasi utama">
+    <button type="button" data-jump="learning"><span class="nav-kanji">学</span><small>Belajar</small></button>
+    <button type="button" data-jump="top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg><small>Beranda</small></button>
+    <button type="button" data-jump="statpanel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V12h4v8M10 20V4h4v16M16 20V8h4v12"/></svg><small>Statistik</small></button>
+    <button type="button" data-jump="rewardpanel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4l-1 6-4-3H7l-4 3-1-6a4 4 0 0 1 4-4zM7 10v4M5 12h4M16 11h1M19 13h1"/></svg><small>Reward</small></button>
+    <button type="button" data-jump="settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><small>Setelan</small></button>
+  </nav>
+
+  <dialog id="editor">
+    <form id="editform">
+      <span class="kicker">QUEST EDITOR</span>
+      <h2>クエスト • Edit Quest</h2>
+      <label>Nama kegiatan<input id="ename" required maxlength="100"></label>
+      <label>Jam / waktu<input id="etime" required maxlength="40"></label>
+      <label>Kategori
+        <select id="etype">
+          <option>Kuliah</option>
+          <option>Tugas</option>
+          <option>Muthola'ah</option>
+          <option>Mengajar</option>
+          <option>Toko</option>
+          <option>Bisnis</option>
+          <option>Istirahat</option>
+          <option>Fleksibel</option>
+        </select>
+      </label>
+      <div class="row">
+        <button type="button" id="cancel">Batal</button>
+        <button type="button" id="remove">Hapus</button>
+        <button class="primary" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const names = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+    const base = [
+      [['07.30–09.30', "Muthola'ah", "Muthola'ah"], ['10.20–12.00', 'Bahasa Arab', 'Kuliah'], ['13.00–15.00', 'Tugas kuliah', 'Tugas'], ['20.00–21.00', 'Mengajar', 'Mengajar']],
+      [['08.40–10.20', 'Teosofi', 'Kuliah'], ['10.20–12.00', 'Teori Belajar dan Psikologi Perkembangan', 'Kuliah'], ['13.00–14.40', 'Penulisan Karya Ilmiah', 'Kuliah'], ['15.00–17.00', "Muthola'ah", "Muthola'ah"], ['20.00–21.00', 'Mengajar', 'Mengajar']],
+      [['07.00–08.40', 'Bahasa Indonesia', 'Kuliah'], ['10.20–12.00', 'Filsafat Pendidikan', 'Kuliah'], ['12.30–14.30', "Muthola'ah", "Muthola'ah"], ['14.40–16.20', 'Pancasila', 'Kuliah'], ['20.00–21.00', 'Mengajar', 'Mengajar']],
+      [['08.40–10.20', 'Studi Fiqih', 'Kuliah'], ['10.20–12.00', 'Sejarah Peradaban Islam', 'Kuliah'], ['13.00–15.00', 'Tugas kuliah', 'Tugas'], ['16.00–17.00', 'Tugas kuliah', 'Tugas'], ['20.15–21.00', 'Tugas prioritas', 'Tugas']],
+      [['08.40–10.20', 'Agama Islam', 'Kuliah'], ['10.30–11.30', 'Tugas kuliah', 'Tugas'], ['13.00–15.00', 'Tugas kuliah', 'Tugas'], ['20.15–21.00', 'Belajar bisnis', 'Bisnis']],
+      [['08.00–10.00', 'Tugas kuliah', 'Tugas'], ['13.00–15.00', "Muthola'ah", "Muthola'ah"], ['16.00–17.00', 'Mengajar (asumsi)', 'Mengajar'], ['20.15–21.00', 'Praktik ilmu bisnis', 'Bisnis']],
+      [['08.00–10.00', "Muthola'ah", "Muthola'ah"], ['10.00–12.00', 'Tugas kuliah (opsional)', 'Tugas'], ['13.00–14.00', 'Evaluasi (opsional)', 'Tugas'], ['20.00–21.00', 'Mengajar (malam Senin)', 'Mengajar']]
+    ];
+
+    const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+    const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+    const $ = id => document.getElementById(id);
+
+    let schedule = load('lu-schedule-v1', base.map((arr, i) => [
+      ['Subuh', 'Ibadah dan kebutuhan pribadi', 'Fleksibel'],
+      ['07.00–20.00', 'Siaga toko online', 'Toko'],
+      ...arr,
+      ['Fleksibel', 'Bantu orang tua / pekerjaan rumah', 'Fleksibel'],
+      [[0, 1, 2, 6].includes(i) ? '21.00–21.15' : '20.00–20.15', 'Rekapan toko', 'Toko'],
+      ...(i === 4 ? [['21.00–22.00', 'Self reward mingguan (anime / ML)', 'Istirahat']] : []),
+      [[0, 1, 2, 6].includes(i) ? '22.30' : '22.00', 'Persiapan tidur / tidur', 'Istirahat']
+    ].map((a, j) => ({ id: i + '-' + j, time: a[0], name: a[1], type: a[2] }))));
+
+    let done = load('lu-done-v1', {});
+    let qFilter = 'all';
+    const now = new Date();
+    const today = (now.getDay() + 6) % 7;
+    let day = today;
+    const monday = new Date(now);
+    monday.setDate(now.getDate() - today);
+
+    function dateFor(i) {
+      let d = new Date(monday);
+      d.setDate(d.getDate() + i);
+      return d;
+    }
+
+    function key() {
+      let d = dateFor(day);
+      return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-');
+    }
+
+    const fmt = d => d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const icons = { 'Kuliah': '📘', 'Tugas': '📝', "Muthola'ah": '📖', 'Mengajar': '🎓', 'Toko': '🛒', 'Bisnis': '📈', 'Istirahat': '🌙', 'Fleksibel': '✦' };
+    const points = t => t === 'Istirahat' ? 5 : 10;
+    let editId = null;
+
+    const quotes = [
+      ['継続は力なり', 'Ketekunan adalah kekuatan.'],
+      ['今日も一歩ずつ', 'Hari ini, selangkah demi selangkah.'],
+      ['無理しないで', 'Jangan terlalu memaksakan diri.'],
+      ['小さな一歩も前進', 'Langkah kecil juga kemajuan.'],
+      ['夢に向かって', 'Melangkah menuju impian.'],
+      ['自分を信じて', 'Percayalah pada dirimu.'],
+      ['休むことも大切', 'Istirahat juga penting.']
+    ];
+
+    function formatHijri(d) {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d).map(x => [x.type, x.value]));
+      const m = ['Muharam', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'];
+      return p.day + ' ' + m[Number(p.month) - 1] + ' ' + p.year + ' H';
+    }
+
+    function render() {
+      $('jpquote').textContent = quotes[day][0];
+      $('translation').textContent = quotes[day][1];
+      $('date').textContent = fmt(dateFor(day));
+      $('hijri').textContent = formatHijri(dateFor(day));
+      $('daytitle').textContent = names[day] + ' • クエスト';
+      $('daydate').textContent = fmt(dateFor(day));
+
+      $('days').replaceChildren();
+      names.forEach((n, i) => {
+        let b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = `<span class="kanji-day">${['月', '火', '水', '木', '金', '土', '日'][i]}</span><span>${n.slice(0, 3)}</span>`;
+        b.className = i === day ? 'active' : '';
+        b.setAttribute('aria-pressed', i === day);
+        b.onclick = () => { day = i; render() };
+        $('days').append(b);
+      });
+
+      let record = done[key()] || {};
+      let list = $('quests');
+      list.replaceChildren();
+
+      const filtered = schedule[day].filter(q => {
+        const isDone = !!record[q.id];
+        if (qFilter === 'done') return isDone;
+        if (qFilter === 'todo') return !isDone;
+        return true;
+      });
+
+      if (!filtered.length) {
+        let empty = document.createElement('p');
+        empty.className = 'muted empty-msg';
+        empty.textContent = qFilter === 'todo' ? 'Semua quest hari ini sudah selesai! お疲れ様！' : 'Belum ada quest pada filter ini.';
+        list.append(empty);
+      }
+
+      filtered.forEach(q => {
+        let row = document.createElement('div');
+        row.className = 'quest' + (record[q.id] ? ' done' : '');
+
+        let cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!record[q.id];
+        cb.setAttribute('aria-label', q.name);
+        cb.onchange = () => {
+          done[key()] ??= {};
+          if (cb.checked) done[key()][q.id] = points(q.type);
+          else delete done[key()][q.id];
+          save('lu-done-v1', done);
+          if (cb.checked) chime();
+          render();
+        };
+
+        let info = document.createElement('div');
+        info.className = 'info';
+        for (let [cl, txt] of [['time', q.time], ['name', (icons[q.type] || '✦') + ' ' + q.name], ['type', q.type]]) {
+          let el = document.createElement('div');
+          el.className = cl;
+          el.textContent = txt;
+          info.append(el);
+        }
+
+        let xp = document.createElement('span');
+        xp.className = 'xp';
+        xp.textContent = '+' + points(q.type) + ' XP';
+
+        let b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'edit';
+        b.textContent = 'Edit';
+        b.onclick = () => openEdit(q);
+
+        let art = q.type === 'Fleksibel'
+          ? (/ibadah|shalat|dzikir/i.test(q.name) ? 'ibadah' : 'rumah')
+          : q.type === 'Istirahat'
+            ? (/reward|anime/i.test(q.name) ? 'anime' : /mobile|ML/i.test(q.name) ? 'ml' : 'tidur')
+            : ({ 'Kuliah': 'kuliah', 'Tugas': 'tugas', "Muthola'ah": 'muthola', 'Mengajar': 'mengajar', 'Toko': 'toko', 'Bisnis': 'bisnis' }[q.type] || 'rumah');
+
+        row.style.setProperty('--art', `url("assets/${art}.webp")`);
+        row.append(cb, info, xp, b);
+        list.append(row);
+      });
+
+      let count = schedule[day].filter(q => record[q.id]).length;
+      let pct = schedule[day].length ? Math.round(count / schedule[day].length * 100) : 0;
+      let total = Object.values(done).reduce((s, r) => s + Object.values(r).reduce((a, b) => a + b, 0), 0);
+
+      $('percent').textContent = pct + '%';
+      $('progress').style.width = pct + '%';
+      $('count').textContent = count + ' / ' + schedule[day].length + ' quest • ' + names[day];
+      $('level').textContent = 1 + Math.floor(total / 100);
+      $('totalxp').textContent = total + ' XP total';
+      $('levelbar').style.width = total % 100 + '%';
+      $('allcount').textContent = schedule[day].length;
+      $('finished').textContent = count;
+      $('leftcount').textContent = schedule[day].length - count;
+      renderExtras();
+    }
+
+    document.querySelectorAll('[data-qfilter]').forEach(btn => {
+      btn.onclick = () => {
+        qFilter = btn.dataset.qfilter;
+        document.querySelectorAll('[data-qfilter]').forEach(x => x.classList.toggle('active', x === btn));
+        render();
+      };
+    });
+
+    function openEdit(q) {
+      editId = q?.id ?? null;
+      $('ename').value = q?.name ?? '';
+      $('etime').value = q?.time ?? '';
+      $('etype').value = q?.type ?? 'Fleksibel';
+      $('remove').hidden = !q;
+      $('editor').showModal();
+    }
+
+    $('add').onclick = () => openEdit();
+    $('cancel').onclick = () => $('editor').close();
+    $('editform').onsubmit = e => {
+      e.preventDefault();
+      let q = { id: editId ?? Date.now().toString(), name: $('ename').value, time: $('etime').value, type: $('etype').value };
+      if (editId) schedule[day] = schedule[day].map(x => x.id === editId ? q : x);
+      else schedule[day].push(q);
+      save('lu-schedule-v1', schedule);
+      $('editor').close();
+      render();
+    };
+
+    $('remove').onclick = () => {
+      schedule[day] = schedule[day].filter(q => q.id !== editId);
+      save('lu-schedule-v1', schedule);
+      $('editor').close();
+      render();
+    };
+
+    $('today').onclick = () => {
+      monday.setTime(now.getTime());
+      monday.setDate(now.getDate() - today);
+      day = today;
+      render();
+    };
+
+    function syncThemeMeta() {
+      const isDark = document.body.classList.contains('dark');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#161618' : '#f8f5eb');
+      $('theme').textContent = isDark ? '☀ Terang' : '☾ Gelap';
+    }
+
+    document.body.classList.toggle('dark', load('lu-dark', false));
+    syncThemeMeta();
+
+    $('theme').onclick = () => {
+      document.body.classList.toggle('dark');
+      save('lu-dark', document.body.classList.contains('dark'));
+      syncThemeMeta();
+    };
+
+    let duration = 3600, remaining = 3600, end = 0, choice = '';
+    $('focusmode').onclick = () => {
+      duration = 1500;
+      $('focusmode').classList.add('active');
+      $('restmode').classList.remove('active');
+      $('reset').click();
+    };
+    $('restmode').onclick = () => {
+      duration = 3600;
+      $('restmode').classList.add('active');
+      $('focusmode').classList.remove('active');
+      $('reset').click();
+    };
+
+    document.querySelectorAll('[data-reward]').forEach(b => b.onclick = () => {
+      choice = b.dataset.reward;
+      document.querySelectorAll('[data-reward]').forEach(x => x.classList.toggle('active', x === b));
+      $('rewardtext').textContent = 'Pilihan aktif: ' + choice;
+    });
+
+    function tick() {
+      if (end) {
+        remaining = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        if (!remaining) {
+          chime();
+          end = 0;
+          $('start').textContent = 'Mulai';
+          $('rewardtext').textContent = 'Waktu reward selesai. Saatnya kembali atau bersiap tidur.';
+        }
+      }
+      $('timer').textContent = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0');
+    }
+
+    $('start').onclick = () => {
+      if (end) {
+        tick();
+        end = 0;
+        $('start').textContent = 'Lanjut';
+      } else {
+        if (!remaining) remaining = duration;
+        end = Date.now() + remaining * 1000;
+        $('start').textContent = 'Jeda';
+      }
+      tick();
+    };
+
+    $('reset').onclick = () => {
+      end = 0;
+      remaining = duration;
+      $('start').textContent = 'Mulai';
+      tick();
+    };
+    setInterval(tick, 250);
+
+    let moods = load('lowkey-moods', {}), selectedMood = '', audioEnabled = load('lowkey-sound', false);
+    let avatar = load('lowkey-avatar', '');
+
+    function chime() {
+      if (!audioEnabled) return;
+      try {
+        let c = new (window.AudioContext || window.webkitAudioContext)();
+        [440, 660, 880].forEach((f, i) => {
+          let o = c.createOscillator(), g = c.createGain();
+          o.frequency.value = f;
+          o.connect(g);
+          g.connect(c.destination);
+          let t = c.currentTime + i * .09;
+          g.gain.setValueAtTime(.05, t);
+          g.gain.exponentialRampToValueAtTime(.001, t + .2);
+          o.start(t);
+          o.stop(t + .21);
+        });
+        setTimeout(() => c.close(), 600);
+      } catch {}
+    }
+
+    function renderExtras() {
+      let m = moods[key()] || {};
+      selectedMood = m.mood || '';
+      $('journal').value = m.text || '';
+      document.querySelectorAll('[data-mood]').forEach(b => b.classList.toggle('active', b.dataset.mood === selectedMood));
+      $('moodstatus').textContent = '';
+      $('history').replaceChildren();
+      names.forEach((n, i) => {
+        let d = dateFor(i),
+          k = [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'),
+          c = schedule[i].filter(q => done[k]?.[q.id]).length,
+          r = document.createElement('div');
+        r.className = 'row hist-row';
+        let label = document.createElement('span');
+        label.textContent = n;
+        label.style.width = '68px';
+        label.style.fontWeight = '700';
+        let bar = document.createElement('div');
+        bar.className = 'bar';
+        let fill = document.createElement('div');
+        fill.style.width = (schedule[i].length ? c / schedule[i].length * 100 : 0) + '%';
+        bar.append(fill);
+        let count = document.createElement('small');
+        count.textContent = c + '/' + schedule[i].length;
+        r.append(label, bar, count);
+        $('history').append(r);
+      });
+    }
+
+    $('prevweek').onclick = () => { monday.setDate(monday.getDate() - 7); render() };
+    $('nextweek').onclick = () => { monday.setDate(monday.getDate() + 7); render() };
+
+    document.querySelectorAll('[data-mood]').forEach(b => b.onclick = () => {
+      selectedMood = b.dataset.mood;
+      document.querySelectorAll('[data-mood]').forEach(x => x.classList.toggle('active', x === b));
+    });
+
+    $('savemood').onclick = () => {
+      moods[key()] = { mood: selectedMood, text: $('journal').value };
+      save('lowkey-moods', moods);
+      $('moodstatus').textContent = '✓ Tersimpan';
+    };
+
+    function applyAvatar() {
+      $('portrait').src = avatar || 'assets/hero.webp';
+      $('portrait').style.objectFit = 'contain';
+      $('portrait').style.display = 'block';
+    }
+    applyAvatar();
+
+    $('avatar').onchange = () => {
+      let f = $('avatar').files[0];
+      if (!f) return;
+      if (f.size > 8e6) {
+        $('settingsmsg').textContent = 'Pilih gambar di bawah 8 MB.';
+        return;
+      }
+      let reader = new FileReader();
+      reader.onload = () => {
+        let im = new Image();
+        im.onload = () => {
+          let c = document.createElement('canvas'), scale = Math.min(1, 900 / Math.max(im.width, im.height));
+          c.width = im.width * scale;
+          c.height = im.height * scale;
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          avatar = c.toDataURL('image/webp', .85);
+          save('lowkey-avatar', avatar);
+          applyAvatar();
+        };
+        im.src = reader.result;
+      };
+      reader.readAsDataURL(f);
+    };
+
+    $('clearavatar').onclick = () => { avatar = ''; save('lowkey-avatar', ''); applyAvatar() };
+    $('sound').checked = audioEnabled;
+    $('sound').onchange = () => { audioEnabled = $('sound').checked; save('lowkey-sound', audioEnabled); chime() };
+
+    $('sakura').checked = load('lowkey-sakura', true);
+    function petals() {
+      document.querySelector('.petals').hidden = !$('sakura').checked;
+      save('lowkey-sakura', $('sakura').checked);
+    }
+    $('sakura').onchange = petals;
+    petals();
+
+    $('export').onclick = () => {
+      let blob = new Blob([JSON.stringify({ version: 1, learning: window.lowkeyLearning?.backup(), schedule, done, moods, avatar, audioEnabled, sakura: $('sakura').checked }, null, 2)], { type: 'application/json' }),
+        url = URL.createObjectURL(blob),
+        a = document.createElement('a');
+      a.href = url;
+      a.download = 'lowkey-backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    $('import').onclick = () => $('restore').click();
+    $('restore').onchange = async () => {
+      try {
+        let x = JSON.parse(await $('restore').files[0].text());
+        if (x.version !== 1 || !Array.isArray(x.schedule) || x.schedule.length !== 7 || !x.schedule.every(a => Array.isArray(a) && a.every(q => ['id', 'time', 'name', 'type'].every(k => typeof q[k] === 'string'))) || !x.done || !x.moods) throw Error();
+        if (x.learning && !window.lowkeyLearning?.valid(x.learning)) throw Error();
+        if (!confirm('Ganti data saat ini dengan backup?')) return;
+        schedule = x.schedule;
+        done = x.done;
+        moods = x.moods;
+        avatar = typeof x.avatar === 'string' && x.avatar.startsWith('data:image/') ? x.avatar : '';
+        save('lu-schedule-v1', schedule);
+        save('lu-done-v1', done);
+        save('lowkey-moods', moods);
+        save('lowkey-avatar', avatar);
+        audioEnabled = !!x.audioEnabled;
+        $('sound').checked = audioEnabled;
+        save('lowkey-sound', audioEnabled);
+        $('sakura').checked = x.sakura !== false;
+        petals();
+        applyAvatar();
+        render();
+        if (x.learning) window.lowkeyLearning.restore(x.learning);
+        $('settingsmsg').textContent = 'Backup dipulihkan.';
+      } catch {
+        $('settingsmsg').textContent = 'File backup tidak valid.';
+      }
+    };
+
+    let installPrompt;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e });
+    $('install').onclick = async () => {
+      if (installPrompt) {
+        await installPrompt.prompt();
+        installPrompt = null;
+      } else {
+        $('settingsmsg').textContent = 'Buka website melalui HTTPS, lalu menu browser → Tambahkan ke layar utama / Install aplikasi.';
+      }
+    };
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
+      if (b.dataset.jump === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+      else $(b.dataset.jump).scrollIntoView({ behavior: 'smooth' });
+    });
+
+    render();
+  </script>
+  <script src="learning.js"></script>
+</body>
+</html>
