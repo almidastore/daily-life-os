@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="manga.css">
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body>
   <div class="petals" aria-hidden="true">
@@ -24,8 +25,38 @@
     <span style="left:93%;animation-delay:-7s">✦</span>
   </div>
 
-  <main>
+  <div id="lkScrim" class="lk-scrim" aria-hidden="true"></div>
+  <aside id="lkRail" class="lk-rail" aria-label="Navigasi Chapter Manga" inert>
+    <div class="rail-head">
+      <img src="assets/logo.webp" alt="Logo Lowkey">
+      <div>
+        <strong>LOWKEY</strong>
+        <small>MANGA CHAPTERS</small>
+      </div>
+      <button id="lkClose" type="button" aria-label="Tutup menu">✕</button>
+    </div>
+    <div class="rail-label">MAIN CHAPTERS</div>
+    <button type="button" class="rail-link" data-route="top"><span class="num">00</span><span>Beranda</span><span class="jp">表紙</span></button>
+    <button type="button" class="rail-link" data-route="lkQuests"><span class="num">01</span><span>Daily Quests</span><span class="jp">任務</span></button>
+    <button type="button" class="rail-link" data-route="learning"><span class="num">02</span><span>Learning Arc</span><span class="jp">学習</span></button>
+    <button type="button" class="rail-link" data-route="rewardpanel"><span class="num">03</span><span>Self Reward</span><span class="jp">休憩</span></button>
+    <button type="button" class="rail-link" data-route="recovery"><span class="num">04</span><span>Recovery</span><span class="jp">回復</span></button>
+    <button type="button" class="rail-link" data-route="moodpanel"><span class="num">05</span><span>Mood &amp; Jurnal</span><span class="jp">心</span></button>
+    <button type="button" class="rail-link" data-route="statpanel"><span class="num">06</span><span>Statistik</span><span class="jp">記録</span></button>
+    <button type="button" class="rail-link" data-route="settings"><span class="num">07</span><span>Pengaturan</span><span class="jp">設定</span></button>
+    <div class="rail-label">LEARNING SUB-ARCS</div>
+    <button type="button" class="rail-link" data-route="lkFocus"><span class="num">L1</span><span>Focus Timer</span><span class="jp">集中</span></button>
+    <button type="button" class="rail-link" data-route="lkCardsSection"><span class="num">L2</span><span>Active Recall</span><span class="jp">記憶</span></button>
+    <button type="button" class="rail-link" data-route="lkTopicsSection"><span class="num">L3</span><span>Skill Tree</span><span class="jp">計画</span></button>
+    <button type="button" class="rail-link" data-route="lkExamSection"><span class="num">L4</span><span>Boss Battle</span><span class="jp">試験</span></button>
+    <button type="button" class="rail-link" data-route="lkNotesSection"><span class="num">L5</span><span>Feynman Vault</span><span class="jp">記録</span></button>
+    <button type="button" class="rail-link" data-route="lkStatsSection"><span class="num">L6</span><span>Evaluasi</span><span class="jp">評価</span></button>
+    <div class="rail-footer"><strong>MUROZIE • 第１章</strong><span>Selangkah demi selangkah</span></div>
+  </aside>
+
+  <main id="lkMain">
     <header class="topbar">
+      <button id="lkMenu" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="lkRail">☰</button>
       <div class="brandbox">
         <img class="brand" src="assets/logo.webp" alt="Logo Lowkey">
         <div>
@@ -102,7 +133,7 @@
 
     <nav class="days" id="days" aria-label="Pilih hari"></nav>
 
-    <section class="panel manga-panel" aria-labelledby="daytitle">
+    <section id="lkQuests" class="panel manga-panel" aria-labelledby="daytitle">
       <div class="row">
         <div>
           <span class="kicker">DAILY QUESTS</span>
@@ -137,7 +168,7 @@
       </div>
       <p id="lkNext" class="next-banner"></p>
 
-      <details open>
+      <details id="lkFocus" open>
         <summary>01 / Focus Arc — Timer Belajar</summary>
         <div class="details-body">
           <div class="grid-2">
@@ -163,7 +194,7 @@
         </div>
       </details>
 
-      <details open>
+      <details id="lkCardsSection" open>
         <summary>02 / Memory Training — Active Recall</summary>
         <div class="details-body">
           <div class="flash" id="lkQuestion">Belum ada kartu jatuh tempo.</div>
@@ -187,7 +218,7 @@
         </div>
       </details>
 
-      <details>
+      <details id="lkTopicsSection">
         <summary>03 / Study Planner &amp; Skill Tree</summary>
         <div class="details-body">
           <form id="lkTopic" class="sub-form">
@@ -209,7 +240,7 @@
         </div>
       </details>
 
-      <details>
+      <details id="lkExamSection">
         <summary>04 / Boss Battle — Ujian Mandiri</summary>
         <div class="details-body">
           <p>Jawab seluruh flashcard tanpa catatan, lalu nilai sendiri dengan jujur.</p>
@@ -218,7 +249,7 @@
         </div>
       </details>
 
-      <details>
+      <details id="lkNotesSection">
         <summary>05 / Knowledge Vault &amp; Feynman</summary>
         <div class="details-body">
           <form id="lkNoteForm" class="sub-form">
@@ -240,7 +271,7 @@
         </div>
       </details>
 
-      <details>
+      <details id="lkStatsSection">
         <summary>06 / Chapter Recap — Evaluasi</summary>
         <div class="details-body">
           <div id="lkStats" class="notice"></div>
@@ -804,13 +835,9 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
-      if (b.dataset.jump === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
-      else $(b.dataset.jump).scrollIntoView({ behavior: 'smooth' });
-    });
-
     render();
   </script>
   <script src="learning.js"></script>
+  <script src="motion.js"></script>
 </body>
 </html>
